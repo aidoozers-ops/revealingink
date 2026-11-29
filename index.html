@@ -16,155 +16,72 @@
     --gold:#f4c76b;
 }
 
-*{
-    box-sizing:border-box;
-}
-
+*{box-sizing:border-box}
 body{
     margin:0;
     font-family:system-ui,sans-serif;
     background:linear-gradient(180deg,#0f172a,#111827);
     color:var(--text);
 }
-
-.container{
-    max-width:1200px;
-    margin:auto;
-    padding:24px;
-}
-
-a,a:visited{
-    color:var(--muted);
-}
-
-nav{
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-    padding:16px 0 32px;
-}
-
-nav div{
-    display:flex;
-    gap:32px;
-}
-
-nav a{
-    color:var(--muted);
-    text-decoration:none;
-    font-size:1.1rem;
-}
-
-.hero{
-    display:grid;
-    grid-template-columns:1fr 320px;
-    gap:32px;
-    align-items:center;
-    padding:48px 0;
-}
-
-.hero img,
-.book-cover{
-    width:100%;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.35);
-}
-
-.card{
-    background:rgba(255,255,255,.05);
-    padding:24px;
-    border-radius:18px;
-}
-
+.container{max-width:1200px;margin:auto;padding:24px}
+a,a:visited{color:var(--muted)}
+nav{display:flex;justify-content:flex-end;align-items:center;padding:16px 0 32px}
+nav div{display:flex;gap:32px}
+nav a{color:var(--muted);text-decoration:none;font-size:1.1rem}
+.hero{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:center;padding:48px 0}
+.hero img,.book-cover{width:100%;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card{background:rgba(255,255,255,.05);padding:24px;border-radius:18px}
 .latest-book{
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:28px;
-    align-items:center;
-    margin:12px 0 48px;
-    padding:clamp(24px,5vw,48px);
-    border:1px solid rgba(244,199,107,.42);
-    border-radius:22px;
+    display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
+    margin:12px 0 48px;padding:clamp(24px,5vw,48px);
+    border:1px solid rgba(244,199,107,.42);border-radius:22px;
     background:linear-gradient(120deg,rgba(244,199,107,.14),rgba(56,189,248,.08));
 }
+.latest-book .eyebrow{margin:0 0 10px;color:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.latest-book h2{margin:0 0 12px;font-size:clamp(1.7rem,4vw,2.5rem)}
+.latest-book p{max-width:650px;color:var(--muted);line-height:1.7}
+.latest-book .btn{white-space:nowrap;background:var(--gold);color:#20180a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.btn{display:inline-block;background:var(--accent);color:#001018;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700}
+footer{text-align:center;padding:40px 0;color:var(--muted)}
 
-.latest-book .eyebrow{
-    margin:0 0 10px;
-    color:var(--gold);
-    font-size:.82rem;
-    font-weight:800;
-    letter-spacing:.14em;
-    text-transform:uppercase;
+/* Book-cover overlays: hover or keyboard focus on desktop; visible on touch screens. */
+.book-card{padding:18px}
+.book-art{position:relative;overflow:hidden;border-radius:20px;isolation:isolate}
+.book-art .book-cover{display:block;border-radius:0;box-shadow:none}
+.book-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+    gap:12px;padding:clamp(16px,3vw,28px);
+    background:linear-gradient(180deg,rgba(8,15,30,.91),rgba(8,15,30,.96));
+    opacity:0;transition:opacity .25s ease;overflow-y:auto;
 }
-
-.latest-book h2{
-    margin:0 0 12px;
-    font-size:clamp(1.7rem,4vw,2.5rem);
+.book-art:hover .book-overlay,.book-art:focus-within .book-overlay{opacity:1}
+.book-overlay h3{font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.2;margin:0;color:#fff}
+.book-overlay p{margin:0;color:#e2e8f0;line-height:1.5;font-size:.94rem}
+.buy-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.buy-links a{
+    display:inline-block;padding:8px 12px;border-radius:999px;
+    background:var(--gold);color:#20180a;text-decoration:none;font-size:.85rem;font-weight:750;
 }
-
-.latest-book p{
-    max-width:650px;
-    color:var(--muted);
-    line-height:1.7;
+.buy-links a:hover,.buy-links a:focus{background:#ffe2a0;outline:2px solid white;outline-offset:2px}
+.book-card>h3{margin:18px 0 8px}
+.book-card>p{color:var(--muted);line-height:1.6;margin:0}
+@media (hover:none),(max-width:768px){
+    .book-overlay{opacity:1;background:linear-gradient(180deg,rgba(8,15,30,.84),rgba(8,15,30,.96))}
 }
-
-.latest-book .btn{
-    white-space:nowrap;
-    background:var(--gold);
-    color:#20180a;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-    gap:20px;
-}
-
-.btn{
-    display:inline-block;
-    background:var(--accent);
-    color:#001018;
-    padding:12px 18px;
-    border-radius:999px;
-    text-decoration:none;
-    font-weight:700;
-}
-
-footer{
-    text-align:center;
-    padding:40px 0;
-    color:var(--muted);
-}
-
 @media (max-width:768px){
-    .hero{
-        grid-template-columns:1fr;
-    }
-
-    nav{
-        justify-content:center;
-    }
-
-    nav div{
-        gap:20px;
-    }
-
-    .latest-book{
-        grid-template-columns:1fr;
-    }
-
-    .latest-book .btn{
-        justify-self:start;
-    }
+    .hero{grid-template-columns:1fr}
+    nav{justify-content:center}
+    nav div{gap:20px}
+    .latest-book{grid-template-columns:1fr}
+    .latest-book .btn{justify-self:start}
 }
+@media (prefers-reduced-motion:reduce){.book-overlay{transition:none}}
 </style>
-
 </head>
 
 <body>
-
 <div class="container">
-
 <nav>
     <div>
         <a href="#books">Books</a>
@@ -173,85 +90,75 @@ footer{
 </nav>
 
 <section class="hero">
-
 <div>
 <h1>Stories That Leave a Mark</h1>
-
-<p>
-The Psychologist Erich Fromm once said, that man’s main task in life is to give birth to himself.
-</p><p>
-Michael did just that. First by becoming a High School teacher in upstate New York. Later by becoming a safe and vault expert. And finally, after retiring, a tai chi instructor and a ‘student of life’.
-</p><p>
-Michael studied Traditional Chinese Medicine while living on Vancouver Island and was certified in tai chi by a Wudang master high in the mountains of Colorado. This was followed by his book, The Gift of Tai Chi.
-</p><p>
-He has incorporated all his experiences and studies into Lost Secrets of Vancouver Island, an entertaining mystery novel interwoven with suspense, romance, and adventure.
-</p>
-
+<p>The Psychologist Erich Fromm once said, that man’s main task in life is to give birth to himself.</p>
+<p>Michael did just that. First by becoming a High School teacher in upstate New York. Later by becoming a safe and vault expert. And finally, after retiring, a tai chi instructor and a ‘student of life’.</p>
+<p>Michael studied Traditional Chinese Medicine while living on Vancouver Island and was certified in tai chi by a Wudang master high in the mountains of Colorado. This was followed by his book, The Gift of Tai Chi.</p>
+<p>He has incorporated all his experiences and studies into Lost Secrets of Vancouver Island, an entertaining mystery novel interwoven with suspense, romance, and adventure.</p>
 <a class="btn" href="#books">Explore Books</a>
-
 </div>
-
-<div>
-<img src="MikeKasper_Colorado.jpg" alt="Michael Kasper">
-</div>
-
+<div><img src="MikeKasper_Colorado.jpg" alt="Michael Kasper"></div>
 </section>
 
 <section class="latest-book" aria-labelledby="latest-book-title">
     <div>
         <p class="eyebrow">Now Featured · Latest Book</p>
         <h2 id="latest-book-title">Discover Michael Kasper’s Latest Book</h2>
-        <p>
-            A new read from Michael Kasper. Explore the book, get a closer look, and find your copy on Amazon.
-        </p>
+        <p>A new read from Michael Kasper. Explore the book, get a closer look, and find your copy on Amazon.</p>
     </div>
     <a class="btn" href="https://a.co/d/0fUmM5so" target="_blank" rel="noopener noreferrer">Explore on Amazon</a>
 </section>
 
 <section id="books">
-
 <h2>Featured Books</h2>
-
 <div class="grid">
 
-<div class="card">
-<img class="book-cover" src="lost-secrets-vancouver-island.jpg" alt="Lost Secrets of Vancouver Island cover">
-<h3>Lost Secrets of Vancouver Island: A Mystery Novel</h3>
-<p>Featured mystery novel by Michael Kasper.</p>
-</div>
+<article class="card book-card">
+    <div class="book-art">
+        <img class="book-cover" src="lost-secrets-vancouver-island.jpg" alt="Lost Secrets of Vancouver Island: A Mystery Novel book cover">
+        <div class="book-overlay">
+            <h3>Lost Secrets of Vancouver Island: A Mystery Novel</h3>
+            <p>An entertaining mystery set against the evocative backdrop of Vancouver Island, weaving suspense, romance, and adventure into a story shaped by secrets waiting to be uncovered.</p>
+            <div class="buy-links">
+                <a href="https://a.co/d/0fUmM5so" target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+            </div>
+        </div>
+    </div>
+    <h3>Lost Secrets of Vancouver Island: A Mystery Novel</h3>
+    <p>A mystery novel interwoven with suspense, romance, and adventure.</p>
+</article>
 
-<div class="card">
-<img class="book-cover" src="gift-of-tai-chi.jpg" alt="The Gift of Tai Chi cover">
-<h3>The Gift of Tai Chi</h3>
-<p>Highlight upcoming releases and reader favorites.</p>
-</div>
+<article class="card book-card">
+    <div class="book-art">
+        <img class="book-cover" src="gift-of-tai-chi.jpg" alt="The Gift of Tai Chi book cover">
+        <div class="book-overlay">
+            <h3>The Gift of Tai Chi</h3>
+            <p>A personal journey connecting everyday experiences with ancient wisdom. Explore yin and yang, find unity in life’s contradictions, and discover how tai chi can bring greater balance, insight, and well-being.</p>
+            <div class="buy-links">
+                <a href="https://bookshop.org/p/books/the-gift-of-tai-chi-michael-kasper/12882957/" target="_blank" rel="noopener noreferrer">Bookshop.org</a>
+                <a href="https://theword.com/products/the-gift-of-tai-chi-hardcover" target="_blank" rel="noopener noreferrer">The Word</a>
+                <a href="https://www.whiterainbookhouse.com/products/the-gift-of-tai-chi-michael-kasper-9780996396653" target="_blank" rel="noopener noreferrer">White Rain Book House</a>
+                <a href="https://pastforward.org/products/the-gift-of-tai-chi-9780996396653" target="_blank" rel="noopener noreferrer">Past Forward</a>
+            </div>
+        </div>
+    </div>
+    <h3>The Gift of Tai Chi</h3>
+    <p>A reflective exploration of tai chi, yin and yang, and the wisdom found in everyday experiences.</p>
+</article>
 
 </div>
-
 </section>
 
 <section id="contact" style="padding-top:40px">
-
 <h2>Contact</h2>
-
 <div class="card">
-<p>Email:
-<a href="mailto:mkasper@revealingink.com">mkasper@revealingink.com</a>
-</p>
-
-<p>
-For media inquiries, speaking requests, or reader messages.
-</p>
-
+<p>Email: <a href="mailto:mkasper@revealingink.com">mkasper@revealingink.com</a></p>
+<p>For media inquiries, speaking requests, or reader messages.</p>
 </div>
-
 </section>
 
-<footer>
-© 2026 Revealing Ink • Responsive Single Page Website
-</footer>
-
+<footer>© 2026 Revealing Ink • Responsive Single Page Website</footer>
 </div>
-
 </body>
 </html>
